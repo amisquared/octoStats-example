@@ -20,7 +20,7 @@ const browserPairs = computed(() => toPairs(stats.value?.topBrowsers, 'browser')
 const countryPairs = computed(() => toPairs(stats.value?.topCountries, 'country'))
 const devicePairs = computed(() => toPairs(stats.value?.topDevices, 'device_type'))
 const vendorPairs = computed(() => toPairs(stats.value?.topVendors, 'device_vendor'))
-const referrerPairs = computed(() => toPairs(stats.value?.topReferrer, 'referrer'))
+const referrerPairs = computed(() => toPairs(stats.value?.topReferrers, 'referrer'))
 
 // Line series
 const pageviewSeries = computed(() =>

@@ -1,6 +1,7 @@
 import { ssrRenderVNode } from "vue/server-renderer";
 
-const API_URL = "http://localhost:8080/api/v1/collect";
+const config = useRuntimeConfig()
+const API_URL = `${config.public.apiBase}/api/v1/collect`
 
 function send(path: string) {
     const payload = {

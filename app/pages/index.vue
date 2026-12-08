@@ -2,11 +2,12 @@
 import CategoryChart from '~/components/CategoryChart.vue'
 import TimeChart from '~/components/TimeChart.vue'
 
+const config = useRuntimeConfig()
 const stats = ref<any>(null)
 const days = ref(7)
 
 async function load() {
-  stats.value = await $fetch(`http://localhost:8080/api/v1/stats?days=${days.value}`)
+  stats.value = await $fetch(`${config.public.apiBase}/api/v1/stats?days=${days.value}`)
 }
 onMounted(load)
 watch(days, load)

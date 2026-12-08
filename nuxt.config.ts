@@ -7,4 +7,5 @@ export default defineNuxtConfig({
       apiBase: 'http://localhost:8080'
     }
   },
+  devtools: { enabled: true}
 })

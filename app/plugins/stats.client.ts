@@ -1,9 +1,4 @@
-import { ssrRenderVNode } from "vue/server-renderer";
-
-const config = useRuntimeConfig()
-const API_URL = `${config.public.apiBase}/api/v1/collect`
-
-function send(path: string) {
+function send(API_URL: string, path: string) {
     const payload = {
         path: path,
         referrer: document.referrer || null,
@@ -15,6 +10,7 @@ function send(path: string) {
     if (navigator.sendBeacon) {
         const blob = new Blob([body], { type: "application/json" });
         const success = navigator.sendBeacon(API_URL, blob);
+        console.log(`${success} octostats navigator send beacon path`)
 
         if (!success) {
             fetch(API_URL, {
@@ -25,6 +21,7 @@ function send(path: string) {
             }).catch(() => {
                 console.warn("octoStats failed");
             });
+            console.log(`${success} octostats navigator send beacon path fallback`)
         }
     } else {
         fetch(API_URL, {
@@ -35,7 +32,12 @@ function send(path: string) {
         }).catch(() => {
             console.warn("octoStats failed");
         });
+        console.log(`octostats fallback path`)
     }
 }
 
-send(window.location.pathname);
+export default defineNuxtPlugin(() => {
+    const config = useRuntimeConfig()
+    const API_URL = `${config.public.apiBase}/api/v1/collect`
+    send(API_URL, window.location.pathname);
+})

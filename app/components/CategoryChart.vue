@@ -27,16 +27,29 @@ const chartComponent = computed(() => {
     return Bar
 })
 
+const palette = [
+  "rgba(75, 192, 192, 0.6)",
+  "rgba(255, 99, 132, 0.6)",
+  "rgba(54, 162, 235, 0.6)",
+  "rgba(255, 206, 86, 0.6)",
+  "rgba(153, 102, 255, 0.6)",
+  "rgba(255, 159, 64, 0.6)",
+  "rgba(201, 203, 207, 0.6)",
+  "rgba(46, 204, 113, 0.6)",
+  "rgba(231, 76, 60, 0.6)",
+  "rgba(52, 152, 219, 0.6)",
+];
+
 const chartData = computed(() => ({
-    labels: props.data.map(d => d.label),
-    datasets: [{
-        label: props.title,
-        data: props.data.map(d => d.value),
-        backgroundColor: 'rgba(75, 192, 192, 0.6)',
-        borderColor: 'rgba(75, 192, 192, 1)',
-        borderWidth: 1,
-    }],
-}))
+  labels: props.data.map(d => d.label),
+  datasets: [{
+    label: props.title,
+    data: props.data.map(d => d.value),
+    backgroundColor: props.data.map((_, i) => palette[i % palette.length]),
+    borderColor: props.data.map((_, i) => palette[i % palette.length].replace("0.6", "1")),
+    borderWidth: 1,
+  }],
+}));
 
 const chartOptions = computed(() => ({
   responsive: true,

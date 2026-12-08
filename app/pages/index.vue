@@ -16,10 +16,10 @@ const toPairs = (rows: any[], key: string) =>
   (rows ?? []).map(r => ({ label: r[key], value: r.views }))
 
 const osPairs = computed(() => toPairs(stats.value?.topOS, 'os'))
-const browserPairs = computed(() => toPairs(stats.value?.topBrowser, 'browser'))
+const browserPairs = computed(() => toPairs(stats.value?.topBrowsers, 'browser'))
 const countryPairs = computed(() => toPairs(stats.value?.topCountries, 'country'))
 const devicePairs = computed(() => toPairs(stats.value?.topDevices, 'device_type'))
-const vendorPairs = computed(() => toPairs(stats.value?.topDVendor, 'device_vendor'))
+const vendorPairs = computed(() => toPairs(stats.value?.topVendors, 'device_vendor'))
 const referrerPairs = computed(() => toPairs(stats.value?.topReferrer, 'referrer'))
 
 // Line series
